@@ -7,6 +7,9 @@ import numpy as np
 import joblib
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+ARTIFACT_DIR = BASE_DIR / "artifacts"
+
 # ------------------------------------------------
 # Page configuration
 # ------------------------------------------------
