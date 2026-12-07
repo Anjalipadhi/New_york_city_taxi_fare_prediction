@@ -1,9 +1,0 @@
-# Model Artifacts
-
-This folder contains the saved files required
-to reuse the trained NYC Taxi Fare Prediction
-neural network model.
-
-- taxi_fare_dnn_model.pth
-- feature_scaler.joblib
-- feature_columns.joblib
