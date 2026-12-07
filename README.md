@@ -1,88 +1,84 @@
-# New_york_city_taxi_fare_prediction
+# New York City Taxi Fare Prediction
 
-### Project Overview
-This project focuses on predicting New York City taxi fares using a Deep Feedforward Neural Network (DNN). It uses trip-related information such as pickup and drop-off coordinates, pickup datetime, and passenger count to estimate taxi fares.
+**Lab Assignment 02 — Statistics / Machine Learning**
 
-The project demonstrates an end-to-end machine learning workflow, including data preprocessing, exploratory data analysis, feature engineering, feature scaling, model training, hyperparameter tuning, and model evaluation.
+An end-to-end regression project that estimates New York City taxi fares using trip coordinates, pickup time, passenger count, and engineered geographical and temporal features.
 
-### Objectives
-- Understand and analyze the NYC Taxi Fare dataset.
-- Perform Exploratory Data Analysis (EDA).
-- Handle missing values and anomalous observations.
-- Engineer geographical and temporal features.
-- Calculate trip distance using the Haversine formula.
-- Build a Deep Feedforward Neural Network.
-- Train and evaluate the regression model.
-- Analyze model performance using appropriate evaluation metrics.
+## Project workflow
 
-### Technologies Used
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- TensorFlow / Keras
-- Scikit-learn
-- Jupyter Notebook
+1. Load and inspect a labelled training sample.
+2. Perform exploratory data analysis (fare distribution, passenger counts, geography, and pickup-time patterns).
+3. Clean invalid fare, passenger, coordinate, and distance records.
+4. Engineer Haversine trip distance and temporal/geographical features.
+5. Split the labelled data into training, validation, and held-out test sets (70/15/15).
+6. Standardize features using a scaler fitted only on the training split.
+7. Train a deep feedforward neural network with PyTorch, ReLU, Batch Normalization, Dropout, Adam, and Huber loss.
+8. Compare compact hyperparameter configurations using validation loss.
+9. Evaluate on the held-out labelled test split.
+10. Generate predictions for the separate competition `test.csv`.
 
-### Project Structure
+## Dataset
+
+The project uses the Kaggle [New York City Taxi Fare Prediction](https://www.kaggle.com/competitions/new-york-city-taxi-fare-prediction) dataset.
+
+The executed run used a 100,000-row labelled sample created from five uploaded training CSV parts (20,000 rows from each part, then shuffled). The cleaned modelling dataset contained 96,313 rows.
+
+The separate competition `test.csv` contains 9,914 records and does not include `fare_amount`. It is used only for generating predictions, not for training or evaluation.
+
+**Dataset files are not included in this repository.** To rerun the notebook, place these files beside the notebook:
+- `NYC_Taxi_Fare_Train_Sample_100k.csv`
+- `test.csv`
+
+Do not upload the original multi-gigabyte training files to GitHub. Follow Kaggle's dataset access and usage terms.
+
+## Results from the executed run
+
+| Metric | Held-out test result |
+|---|---:|
+| MAE | $2.0294 |
+| MSE | 13.6340 |
+| RMSE | $3.6924 |
+| R² | 0.8365 |
+
+Split after cleaning:
+- Training: 67,419 rows
+- Validation: 14,447 rows
+- Testing: 14,447 rows
+
+These metrics are calculated using the held-out portion of the labelled training sample. They are **not** metrics on the competition test.csv because that file has no fare labels.
+
+## Model implementation note
+
+The original assignment reference describes a TensorFlow/Keras DNN. This completed, executed notebook uses **PyTorch** because TensorFlow was unavailable in the execution environment. The architecture retains dense layers, ReLU, Batch Normalization, Dropout, Adam optimization, and Huber loss. The report explicitly documents this implementation difference and the compact CPU training configuration.
+
+## Repository structure
+
 ```text
-New-York-City-Taxi-Fare-Prediction/
-│
-├── new_york_city_taxi_fare_prediction.ipynb
-├── Lab_Assignment_02_Taxi_Fare_Prediction_Report.pdf
-├── README.md
-└── .gitignore
+.
+├── NYC_Taxi_Fare_Prediction_Completed.ipynb
+├── NYC_Taxi_Fare_Prediction_Final_Report.pdf
+├── nyc_taxi_fare_predictions.csv
+├── requirements.txt
+└── artifacts/
+    ├── taxi_fare_dnn_model.pth
+    ├── feature_scaler.joblib
+    └── feature_columns.joblib
 ```
 
-### Dataset
-The project uses the New York City Taxi Fare Prediction dataset from Kaggle.
+## Run the notebook
 
-Dataset Link:
-https://www.kaggle.com/competitions/new-york-city-taxi-fare-prediction
+1. Install dependencies from `requirements.txt`.
+2. Put the two dataset files listed above beside the notebook.
+3. Open the notebook in Jupyter or Google Colab.
+4. Run all cells from top to bottom.
+5. The notebook will create `nyc_taxi_fare_predictions.csv` and save the model/scaler files in `artifacts/`.
 
-### Methodology
-1. Dataset Loading and Understanding
-2. Exploratory Data Analysis
-3. Data Preprocessing
-4. Anomaly Detection
-5. Feature Engineering
-6. Feature Scaling
-7. Train, Validation and Test Split
-8. Deep Feedforward Neural Network Development
-9. Model Training
-10. Hyperparameter Tuning
-11. Model Evaluation
-12. Prediction and Deployment Preparation
+## Technologies
 
-### Model Architecture
-The proposed Deep Feedforward Neural Network consists of:
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, PyTorch, Joblib, Jupyter Notebook / Google Colab.
 
-- Input Layer
-- Dense Layer (128 neurons, ReLU)
-- Batch Normalization
-- Dropout
-- Dense Layer (64 neurons, ReLU)
-- Batch Normalization
-- Dropout
-- Dense Layer (32 neurons, ReLU)
-- Batch Normalization
-- Dropout
-- Output Layer (1 neuron, Linear Activation)
+## Author
 
-### Evaluation Metrics
-The model is evaluated using:
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R-squared (R²)
-
-### Project Documentation
-The complete assignment report is available in:
-`Lab_Assignment_02_Taxi_Fare_Prediction_Report.pdf`
-
-
-### Acknowledgement
-This project was completed as part of Lab Assignment 02, applying concepts of statistics, machine learning, and deep learning to a real-world regression problem.
-
-Dataset Source: Kaggle – New York City Taxi Fare Prediction.
+**Anjali Padhi**  
+B.Tech — Computer Science and Engineering (AI & ML)  
+Siksha 'O' Anusandhan University
